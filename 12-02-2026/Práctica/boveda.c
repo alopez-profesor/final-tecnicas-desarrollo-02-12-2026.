@@ -44,6 +44,18 @@ int registrar_extraccion(Boveda *const bov, const double monto, double *const nu
     return SUCCESS;
 }
 
+int evaluar_riesgo_operacion(const double monto) {
+    if (monto <= 0.0) {
+        return -1;
+    }
+    if (monto >= MONTO_MINIMO_OPERABLE) {
+        if (monto <= MONTO_MAXIMO_SIN_ALERTA) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 int destruir_boveda(Boveda *const bov) {
     if (bov == NULL) {
         return ERR_NULL_POINTER;
