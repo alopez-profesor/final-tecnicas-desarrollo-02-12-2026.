@@ -25,6 +25,25 @@ int crear_boveda(Boveda *const bov, const int id_terminal, const double saldo_in
     return SUCCESS;
 }
 
+int registrar_extraccion(Boveda *const bov, const double monto, double *const nuevo_saldo) {
+    if (bov == NULL || nuevo_saldo == NULL || bov->historial_movimientos == NULL) {
+        return ERR_NULL_POINTER;
+    }
+    if (monto <= 0.0) {
+        return ERR_INVALID_AMOUNT;
+    }
+    if (bov->cantidad_movimientos >= bov->capacidad_maxima || monto > bov->saldo_actual) {
+        return ERR_INVALID_RANGE;
+    }
+
+    bov->saldo_actual -= monto;
+    bov->historial_movimientos[bov->cantidad_movimientos] = -monto;
+    bov->cantidad_movimientos++;
+    *nuevo_saldo = bov->saldo_actual;
+
+    return SUCCESS;
+}
+
 int destruir_boveda(Boveda *const bov) {
     if (bov == NULL) {
         return ERR_NULL_POINTER;
